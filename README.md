@@ -27,4 +27,16 @@ export PS1="\[\033[01;32m\]\u@\h:\w\n\[\033[00m\]\$ "
 ```bash
 conda install -n mini_rag_app python pip -y
 ```
-pip install -r requirement.txt
+## Installation
+
+### install required packedge 
+```bash 
+$ pip install -r requirement.txt 
+```
+
+### setup enviroment variables
+
+```bash 
+$ cp ,env.example .env 
+```
+set your enviroment variables  in `.env` files. like `OPENAI_API_KEY` value.
