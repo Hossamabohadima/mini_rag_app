@@ -16,3 +16,15 @@ $ conda create -n mini_rag_app Python=3.14.4
 ```bash 
 $ conda activate mini_rag_app  
 ```
+
+
+###(Optional) Setup you command line interface for better readability
+```bash
+export PS1="\[\033[01;32m\]\u@\h:\w\n\[\033[00m\]\$ "
+```
+
+###(Optional) install pip if not avilable
+```bash
+conda install -n mini_rag_app python pip -y
+```
+pip install -r requirement.txt
