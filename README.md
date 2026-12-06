@@ -40,3 +40,7 @@ $ pip install -r requirement.txt
 $ cp ,env.example .env 
 ```
 set your enviroment variables  in `.env` files. like `OPENAI_API_KEY` value.
+## Run the FastAPI server (Development Mode)
+```bash 
+$ uvicorn main:app --reload --host 0.0.0.0 --port 5000
+```
