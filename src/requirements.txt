@@ -2,3 +2,5 @@ fastapi==0.165.2
 uvicorn[standard]==0.55.0
 python-multipart==0.0.34
 python-dotenv==1.2.4
+pydantic-settings==2.16.4
+aiofiles==25.1.0
