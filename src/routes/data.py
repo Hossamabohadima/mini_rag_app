@@ -21,7 +21,7 @@ async def upload_data(project_id: str,file : UploadFile,
     if not is_valid:
         return JSONResponse(status_code=status.HTTP_400_BAD_REQUEST, content={"is_valid": is_valid, "message": message, "project_id": project_id, "file_name": file.filename})
     project_path = ProjectController().get_project_path(project_id)
-    file_path = data_controller.generate_unique_file_name(file.filename, project_id)
+    file_path,file_id = data_controller.generate_unique_filepath(file.filename, project_id)
     try:
         async with aiofiles.open(file_path, 'wb') as out_file:
             while chunck := await file.read(app_settings.FILE_DEFAULT_CHUNK_SIZE):
@@ -30,4 +30,4 @@ async def upload_data(project_id: str,file : UploadFile,
     except Exception as e:
         logger.error(f"Error occurred while saving the file: {e}")
         return JSONResponse(status_code=status.HTTP_400_BAD_REQUEST, content={"is_valid": False, "message": ResponseStatus.FILE_UPLOAD_FAILED.value, "project_id" : project_id, "file_name": file.filename})
-    return JSONResponse( content={"is_valid": is_valid, "message": ResponseStatus.FILE_UPLOAD_SUCCESS.value, "project_id": project_id, "file_name": file.filename})
+    return JSONResponse( content={"is_valid": is_valid, "message": ResponseStatus.FILE_UPLOAD_SUCCESS.value, "project_id": project_id, "file_id": file_id})
