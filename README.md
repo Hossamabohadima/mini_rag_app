@@ -10,7 +10,7 @@ this is RAG model for question answering.
 
 2) create new enviroment using following command:
 ```bash 
-$ conda create -n mini_rag_app Python=3.14.4 
+$ conda create -n mini_rag_app Python=3.14
 ```
 3) activate enviroment using following command:
 ```bash 
@@ -31,7 +31,7 @@ conda install -n mini_rag_app python pip -y
 
 ### install required packedge 
 ```bash 
-$ pip install -r requirement.txt 
+$ pip install -r requirements.txt 
 ```
 
 ### setup enviroment variables
